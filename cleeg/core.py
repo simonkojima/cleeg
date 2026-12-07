@@ -76,24 +76,6 @@ def find_bad_eog(raw, ica, threshold = 'max'):
     raw_eeg = reconstruct_raw(raw_eeg)
 
     IC = ica.get_sources(raw_eeg)
-    
-    #raw = mne.io.RawArray(raw.get_data(), mne.create_info(raw.ch_names, Fs))
-
-    """"
-    if filter is not None:
-        iir_params = dict(order = args.order,
-                         ftype = 'butter',
-                         btype = 'bandpass',
-                         phase = 'zero')
-
-        raw_eog.filter(l_freq = filter[0],
-                       h_freq = args.h_freq,
-                       method = 'iir',
-                       iir_params = iir_params)
-        #sos = scipy.signal.butter(2,np.array(filter)/(Fs/2), btype = 'bandpass', output='sos')
-        #raw_eog.apply_function(apply_sosfilter, picks = 'all', n_jobs = -1, channel_wise = True, sos = sos, zero_phase = True)
-        #row_eog.filter()
-    """
 
     scores = list()
     indices = list()
@@ -116,4 +98,4 @@ def find_bad_eog(raw, ica, threshold = 'max'):
 
     scores = np.array(scores)
     
-    return scores, indices
+    return indices, scores
